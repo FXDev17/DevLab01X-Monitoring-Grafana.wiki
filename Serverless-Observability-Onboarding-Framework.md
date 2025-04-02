@@ -1,7 +1,3 @@
-# **Serverless Observability Onboarding Framework**
-
----
-
 # **Customer Environment: Before Solution**
 
 ```mermaid
