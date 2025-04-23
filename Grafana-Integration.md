@@ -168,12 +168,16 @@ In Grafana:
 ### 📦 Lambda Environment Variables
 
 ```hcl
-environment {
-  variables = {
-    LOKI_ENDPOINT  = "https://logs-prod-us-central1.grafana.net"
-    TEMPO_ENDPOINT = "tempo-us-central1.grafana.net"
+  environment {
+    variables = {
+      DYNAMODB_TABLE          = var.dynamodb_table_name
+      POWERTOOLS_SERVICE_NAME = "api_funct"
+      LOKI_ENDPOINT           = var.loki_endpoint
+      LOKI_API_KEY            = var.api_key
+      AWS_XRAY_DAEMON_ADDRESS = var.xray_daemon_address
+    }
   }
-}
+
 ```
 
 
