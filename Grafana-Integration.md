@@ -65,23 +65,22 @@ Because I'm using Grafana Cloud, the Lambda function must have:
 #### 🛠️ Step 1: Deploy OpenTelemetry Collector
 
 ```yaml
-receivers:
-  awsxray:
-    endpoint: 0.0.0.0:2000
-
-exporters:
-  otlp:
-    endpoint: tempo-us-central1.grafana.net:4317
-    headers:
-      Authorization: "Bearer <GRAFANA_CLOUD_API_KEY>"
-    tls:
-      insecure: false
-
-service:
-  pipelines:
-    traces:
-      receivers: [awsxray]
-      exporters: [otlp]
+    receivers:
+      awsxray:
+        endpoint: 0.0.0.0:2000
+    exporters:
+      otlp:
+        endpoint: tempo-us-central1.grafana.net:4317
+        headers:
+          Authorization: "Bearer ${var.api_key}"
+        tls:
+          insecure: false
+    service:
+      pipelines:
+        traces:
+          receivers: [awsxray]
+          exporters: [otlp]
+    EOT
 ```
 
 #### ✅ Step 2: Enable Tracing in Lambda
