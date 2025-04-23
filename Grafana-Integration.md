@@ -176,11 +176,5 @@ environment {
 }
 ```
 
-### 🔐 IAM for Internet Access
-
-Make sure:
-- EC2/ECS/EKS/OpenTelemetry Collector has internet access
-- Lambda uses a NAT gateway if private subnet
-
 
 
